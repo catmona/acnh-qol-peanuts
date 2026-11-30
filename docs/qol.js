@@ -133,7 +133,8 @@ async function build(modBytes, patch) {
 
 
 // The memory fix: its own small mod, one IPS for ACNH 3.0.3's main. It makes the game's fixed draw-array heap bigger and
-// grows its parent heap by the same amount, out of memory the game leaves unused (tools/make_memfix.py, docs/PORT.md).
+// grows its parent heap by the same amount, out of memory the game leaves unused. Source and docs:
+// https://github.com/catmona/acnh-mods/tree/main/memory-fix (make_memfix.py makes this IPS).
 const MEMFIX = { name: 'acnh-memory-fix-peanuts.zip', set: 'acnh-memory-fix', build_id: 'ff1d1c05670db6021c85b624a710b963',
                  ips: 'SVBTMzIBVjygAAQAgKBSBATXeAAEAABwJkVFT0Y=' };
 const memFixZip = () => writeZip([[`atmosphere/exefs_patches/${MEMFIX.set}/${MEMFIX.build_id}.ips`, unb64(MEMFIX.ips)]]);
