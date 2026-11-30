@@ -29,7 +29,7 @@ All of this is Arcusaren's work, I just got it running on Peanuts. If something 
 3. In Peanuts, long-press ACNH, then go to **Mods & Cheats > Add > A file** and add each zip in the order the page lists them, then your other mods. If other romfs mods are already installed, remove them first and add them again after: Peanuts uses the first-installed mod's copy of a file and can't reorder.
 4. Peanuts rebuilds the game with the mods. That took about 5 minutes for me. Then hit Play.
 
-One of the zips is a small memory fix. Bigger mods like Jubbsticks' Additions need it, so the page always makes it when you pick the port. With QoL alone you can untick it. It's also in the [latest release](https://github.com/catmona/acnh-qol-peanuts/releases/latest) on its own.
+One of the zips is a small memory fix. Bigger mods like Jubbsticks' Additions need it, so the page always makes it when you pick the port. With QoL alone you can untick it. It's also on its own, with its docs, in [acnh-mods](https://github.com/catmona/acnh-mods/tree/main/memory-fix).
 
 Peanuts shows an "A module's hooks will not run" warning under the mod. You can ignore it: the hooks are already baked in.
 
