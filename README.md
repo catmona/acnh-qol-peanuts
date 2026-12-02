@@ -4,6 +4,9 @@
 
 A port of Arcusaren's [Quality of Life Enhancements](https://gamebanana.com/mods/727637) (v1.1.0, ACNH 3.0.3) so it runs on Peanuts Native on Android. The [patcher page](https://catmona.github.io/acnh-qol-peanuts/) builds it from your own download right in your browser. No PC or game dump needed.
 
+> [!IMPORTANT]
+> **On Peanuts 0.1.10 or newer you don't need this port.** Arcusaren's own download runs there as it is: get **Main download (Modded Switch)** from [GameBanana](https://gamebanana.com/mods/727637) and add the zip in Peanuts under **Mods & Cheats > Add > A file**. This port is for Peanuts 0.1.7 to 0.1.9. The page is still useful on 0.1.10 for the [size table](#size-table) and the [memory fix](https://github.com/catmona/acnh-mods/tree/main/memory-fix) if you use other mods too.
+
 > [!NOTE]
 > **How this was made:** Claude (Anthropic's AI, through Claude Code) wrote the patcher page, the build tools and the docs. I decided what to build and tested every build on my AYN Thor, but I haven't reviewed the code line by line, so assume any part of it may be AI-written.
 
@@ -31,7 +34,7 @@ All of this is Arcusaren's work, I just got it running on Peanuts. If something 
 
 One of the zips is a small memory fix. Bigger mods like Jubbsticks' Additions need it, so the page always makes it when you pick the port. With QoL alone you can untick it. It's also on its own, with its docs, in [acnh-mods](https://github.com/catmona/acnh-mods/tree/main/memory-fix).
 
-Peanuts shows an "A module's hooks will not run" warning under the mod. You can ignore it: the hooks are already baked in.
+Peanuts shows an "A module's hooks will not run" warning under the mod. You can ignore it: the hooks are already baked in. Peanuts 0.1.10 shows it under Arcusaren's own download too, and there the hooks do run.
 
 To remove the mod, hit the trash icon next to it and let Peanuts rebuild. If you turned on clam or trash stacking, turn it off and unstack those first. The comments in `pockets.ini` explain why.
 
@@ -43,7 +46,7 @@ To remove the mod, hit the trash icon next to it and let Peanuts rebuild. If you
 
 These are the same .ini files as the original mod, one per module, in `atmosphere/contents/01006F8002326000/romfs/qol-enhancements/config/` inside the zip. Every option has a comment above it, and `enabled = false` turns a module off. Edit them before you install.
 
-One setting differs: `auto_swim` in `controls.ini` is off. When on, you can't swim at the surface after a dive: your character turns but doesn't move. With it off, the mod leaves swimming to the game, so you lose analog swim speed and timed arm strokes.
+One setting differs: `auto_swim` in `controls.ini` is off. On Peanuts 0.1.8 and 0.1.9, with it on, you can't swim at the surface after a dive: your character turns but doesn't move. With it off, the mod leaves swimming to the game, so you lose analog swim speed and timed arm strokes. Peanuts 0.1.10 fixed the cause (see [PORT.md](docs/PORT.md#on-peanuts-0110)), so you can set it back to `true` there.
 
 ## Size table
 
@@ -75,7 +78,7 @@ If the patcher says "No Core plugin in that zip" or "This is not QoL Enhancement
 
 ## How it works
 
-The original mod hooks the game by patching its code while it runs. Peanuts compiles the game ahead of time and doesn't let plugins do that, so those patches never land. This port puts the hooks in at build time instead: an IPS patch for the game's `main`, plus a patched copy of the mod's Core plugin. Details are in [PORT.md](docs/PORT.md).
+The original mod hooks the game by patching its code while it runs. Peanuts compiles the game ahead of time, and before 0.1.10 it didn't let plugins do that, so those patches never landed. This port puts the hooks in at build time instead: an IPS patch for the game's `main`, plus a patched copy of the mod's Core plugin. Details are in [PORT.md](docs/PORT.md).
 
 The page loads its patch file from this site by itself. None of Arcusaren's files are re-hosted here: the page patches your own download.
 

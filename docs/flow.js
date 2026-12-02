@@ -133,7 +133,8 @@ $('flow').innerHTML = `
     <p>They should have downloaded by themselves. If one didn't, use its button.</p>
     <ol class="out" id="out"></ol>
     <p style="margin-top:14px">In Peanuts, long-press ACNH, choose <b>Mods &amp; Cheats &gt; Add &gt; A file</b> and add each zip in that order.
-      Peanuts then rebuilds the game, which takes about 5 minutes.</p>
+      Peanuts then rebuilds the game, which takes about 5 minutes.
+      Other mods already installed? Tap <b>Change order</b> under the last one (Peanuts 0.1.10 and newer) and move these above them.</p>
     <p id="table-note" hidden></p>
     <p id="jub-note" hidden>Jubbsticks' Additions adds items, so back up your save first. Start a new game after.</p>
   </section>`;

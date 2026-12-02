@@ -86,11 +86,11 @@ async function baseTable(patch) {
 }
 
 // The one setting the port ships differently from the stock mod. With auto_swim on, the character can't swim at the
-// surface after a dive (it turns but doesn't travel), so the zip has it off.
+// surface after a dive on Peanuts 0.1.8 and 0.1.9 (it turns but doesn't travel), so the zip has it off. 0.1.10 fixed it.
 const CONTROLS = 'romfs/qol-enhancements/config/controls.ini';
 function autoSwimOff(ini) {
   const text = new TextDecoder().decode(ini);
-  const out = text.replace(/^auto_swim[ \t]*=[ \t]*true\b/m, "# Off in the Peanuts port: when on, you can't swim at the surface after a dive.\nauto_swim = false");
+  const out = text.replace(/^auto_swim[ \t]*=[ \t]*true\b/m, "# Off in the Peanuts port: on Peanuts 0.1.8 and 0.1.9 you can't swim at the surface after a dive with it on. 0.1.10 fixed that.\nauto_swim = false");
   return out === text ? ini : new TextEncoder().encode(out);
 }
 

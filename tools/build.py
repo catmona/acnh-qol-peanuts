@@ -149,8 +149,8 @@ def decode_branch(w, at):
 
 
 def auto_swim_off(ini):
-    """docs/qol.js autoSwimOff: with auto_swim on, the character can't swim at the surface after a dive, so the zip has it off"""
-    return re.sub(rb'(?m)^auto_swim[ \t]*=[ \t]*true\b', b"# Off in the Peanuts port: when on, you can't swim at the surface after a dive.\nauto_swim = false", ini, count=1)
+    """docs/qol.js autoSwimOff: with auto_swim on, the character can't swim at the surface after a dive on Peanuts 0.1.8 and 0.1.9, so the zip has it off"""
+    return re.sub(rb'(?m)^auto_swim[ \t]*=[ \t]*true\b', b"# Off in the Peanuts port: on Peanuts 0.1.8 and 0.1.9 you can't swim at the surface after a dive with it on. 0.1.10 fixed that.\nauto_swim = false", ini, count=1)
 
 
 def main():
