@@ -46,7 +46,7 @@ To remove the mod, hit the trash icon next to it and let Peanuts rebuild. If you
 
 These are the same .ini files as the original mod, one per module, in `atmosphere/contents/01006F8002326000/romfs/qol-enhancements/config/` inside the zip. Every option has a comment above it, and `enabled = false` turns a module off. Edit them before you install.
 
-One setting differs: `auto_swim` in `controls.ini` is off. On Peanuts 0.1.8 and 0.1.9, with it on, you can't swim at the surface after a dive: your character turns but doesn't move. With it off, the mod leaves swimming to the game, so you lose analog swim speed and timed arm strokes. Peanuts 0.1.10 fixed the cause (see [PORT.md](docs/PORT.md#on-peanuts-0110)), so you can set it back to `true` there.
+One setting differs: `auto_swim` in `controls.ini` is off. On Peanuts 0.1.8 and 0.1.9, with it on, you can't swim at the surface after a dive: your character turns but doesn't move. With it off, the mod leaves swimming to the game, so you lose analog swim speed and timed arm strokes. Peanuts 0.1.10 fixed the cause (see [PORT.md](docs/PORT.md#on-peanuts-0110)): with Arcusaren's own download and `auto_swim` on, I swam with only the stick after three dives there. You should be able to set it back to `true` in this port on 0.1.10 too, but that isn't tested.
 
 ## Size table
 
