@@ -26,7 +26,7 @@ All of this is Arcusaren's work, I just got it running on Peanuts. If something 
    Want [Jubbsticks' Additions](https://github.com/catmona/acnh-jubbsticks-peanuts) too? Also get the latest Atmosphere `.7z` from the [port's Releases](https://github.com/dragonloverlord/Unnofficial-Jubbsticks-Additions-Port/releases) (read the rules in its README first). Don't extract it.
 2. Open the [patcher page](https://catmona.github.io/acnh-qol-peanuts/), pick your download(s) and hit **Make my Peanuts zips**. The page lists the zips it made, in install order. The first one is the size table.
    Using other mods that change game files, like ACNH Combined? Add them in the other-mods box too, so the size table covers them (see [Size table](#size-table)). Make the zips again after you change your mods.
-3. In Peanuts, long-press ACNH, then go to **Mods & Cheats > Add > A file** and add each zip in the order the page lists them, then your other mods. If other romfs mods are already installed, remove them first and add them again after: Peanuts uses the first-installed mod's copy of a file and can't reorder.
+3. In Peanuts, long-press ACNH, then go to **Mods & Cheats > Add > A file** and add each zip in the order the page lists them, then your other mods. The order matters: where two mods have the same file, Peanuts uses the one higher in the list. If other mods are already installed, tap **Change order** under the last one (Peanuts 0.1.10 and newer) and move the new zips above them. On older versions, remove the others and add them again after.
 4. Peanuts rebuilds the game with the mods. That took about 5 minutes for me. Then hit Play.
 
 One of the zips is a small memory fix. Bigger mods like Jubbsticks' Additions need it, so the page always makes it when you pick the port. With QoL alone you can untick it. It's also on its own, with its docs, in [acnh-mods](https://github.com/catmona/acnh-mods/tree/main/memory-fix).
@@ -55,7 +55,7 @@ So the page makes one table for every mod you use, as its own small mod (`acnh-s
 2. It sizes every game file in those mods by the fixer's rules (messages n + 512, texture-only models n + 9,248 + 16 per texture, layouts n + 8,192 + 512, fonts n + 8,192, sound banks n + 712 + 64, data files and flows n + 416 + 32, where n is the file's size rounded up to 32). Each rule matches or beats every vanilla 3.0.3 entry. Entries are only raised, never lowered.
 3. A model with geometry loses its entry, so the game sizes it itself. This happens only for models those mods include. QoL has none, so this only comes up with Jubbsticks' Additions or other mods.
 
-A mod you install but didn't add on the page isn't covered: Peanuts uses the table mod's table, so that mod's own raised sizes are lost. Make the zips again after you change your mods. If no table is found anywhere (a patch file from before the table, and no mod with one), the page says so and makes the other zips without one. On a Switch or another emulator, make the table on [ACNH RSTB Fixer's page](https://catmona.github.io/acnh-rstb-fixer/) instead (not online yet): it lays the table out for each of them.
+A mod you install but didn't add on the page isn't covered: Peanuts uses the table mod's table, so that mod's own raised sizes are lost. Make the zips again after you change your mods. If no table is found anywhere (a patch file from before the table, and no mod with one), the page says so and makes the other zips without one. On a Switch or another emulator, make the table on [ACNH RSTB Fixer's page](https://catmona.github.io/acnh-rstb-fixer/) instead: it lays the table out for each of them.
 
 Checked (Nov 26, 2026): `node tools/check_rstb.mjs` builds the QoL zip and the table mod with the page's code and reads the table back out of the zip. Every copy of every file must fit its entry, every geometry model must have none, and no vanilla or mod entry may come out smaller. That passed for QoL alone (7 raised, 64,674 entries) and for QoL with the Jubbsticks zip and ACNH Combined (9 raised, 754 model entries left to the game, 64,596 entries). In headless Chrome the page made the same two zips, byte for byte, in 1.5 s, and showed the folder button on a PC but not on an Android phone.
 
@@ -67,11 +67,9 @@ Not yet checked:
 
 ## Troubleshooting
 
-I run it on my AYN Thor with Peanuts Native 0.1.8.
+On Peanuts 0.1.8 and 0.1.9, set **Graphics > Frame rate cap** to **Game owned**. At their default 60 fps cap, Peanuts runs its own rewritten copy of the game's code without the mod's hooks, and the game crashes at start. Peanuts 0.1.10 fixed that, so 60 fps works there (see [PORT.md](docs/PORT.md#on-peanuts-0110)).
 
-Set **Graphics > Frame rate cap** to **Game owned**. At the default 60 fps cap, Peanuts runs its own rewritten copy of the game's code without the mod's hooks, and the game crashes at start. A one-line Peanuts fix is waiting to be merged. With it, QoL runs at 60 fps, alone or with Jubbsticks' Additions and the memory fix (see [PORT.md](docs/PORT.md)).
-
-At 60 fps, a mod's `Pack/StaticParam.pack` is hidden by Peanuts' own 60 fps copy. With ACNH Combined, that means no river hopping without a pole. `tools/merge_60_pack.py` builds a 60 fps pack that keeps the mod's changes (see [PORT.md](docs/PORT.md#river-hop-at-60-fps-the-variants-romfs-hides-acnh-combineds-pack)).
+Also on 0.1.8 and 0.1.9 only: at 60 fps, a mod's `Pack/StaticParam.pack` is hidden by Peanuts' own 60 fps copy. With ACNH Combined, that means no river hopping without a pole. `tools/merge_60_pack.py` builds a 60 fps pack that keeps the mod's changes (see [PORT.md](docs/PORT.md#river-hop-at-60-fps-the-variants-romfs-hides-acnh-combineds-pack)).
 
 If the patcher says "No Core plugin in that zip" or "This is not QoL Enhancements 1.1.0", you picked the wrong download. You need the Modded Switch one, v1.1.0.
 

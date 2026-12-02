@@ -1,6 +1,28 @@
 # Port notes
 
-Tested on Peanuts Native 0.1.7. Build: ACNH 3.0.3, main build ID ff1d1c05670db6021c85b624a710b963.
+Build: ACNH 3.0.3, main build ID ff1d1c05670db6021c85b624a710b963. Written for Peanuts Native 0.1.7 to 0.1.9. Peanuts
+0.1.10 runs the original mod by itself, so read the next section first.
+
+## On Peanuts 0.1.10
+
+Peanuts 0.1.10 (Dec 2026) has the three things this port worked around:
+
+| Was missing | In 0.1.10 | Seen on an AYN Thor, Dec 2, 2026 |
+| --- | --- | --- |
+| Code changes at run time | A module with the exlaunch marker gets writable views of the code and its hooks are written | The untouched QoL 1.1.0 download wrote 132 of its 151 main hooks, with none refused. The other 19 are the Tweaks group (catch, dive, insect and dig), most likely because the Main download has no `tweaks.ini` (read from the zip and the plugin's strings, not from a log line) |
+| `main.xmod.tsv` in the pack's `60/` folder | Written when the pack is built (the fix proposed in [#635](https://github.com/igawa6/peanuts-native/pull/635)) | The 60 fps cap starts with nothing copied by hand and runs 59.7 game frames a second |
+| A mod's `Pack/StaticParam.pack` at 60 fps | Merged into the 60 fps copy at each start; the log says `Pack/StaticParam.pack (the 60 variant's game data): ACNH-Combined-3.0.3: 5 values merged` | River hop with no pole, 3 of 3 at Game owned and 3 of 3 at 60 fps |
+
+It also fixes a bug that broke `auto_swim` on 0.1.8 and 0.1.9. `svcGetSystemTick` left 0 in x0 and the time in x1, and
+the plugin reads x0, so its clock stood still and the character turned at the surface without moving. With the
+untouched mod, the owner's set and `auto_swim = true`, the character swam on the stick alone after each of three dives.
+
+The app still shows the "A module's hooks will not run" card under the mod. It is a general note for every hook module,
+and the log names any hook that was refused. None was.
+
+A pack built by an older Peanuts doesn't have these. 0.1.10 rebuilds it when the game is started with mods.
+
+The rest of this file describes the port, and what it needed on 0.1.7 to 0.1.9.
 
 ## Hook inventory
 
@@ -30,7 +52,7 @@ site+4. The original code therefore always runs after the callback.
 `main.changed.tsv` (34,430 rewritten runs). No hook site and no fingerprint window touches a rewritten
 word, so the plugin's own fingerprint checks should pass on Peanuts as they do on console.
 
-On Peanuts 0.1.8 as released, QoL needs **Graphics > Frame rate cap = Game owned**. The default 60 fps cap runs a
+On Peanuts 0.1.8 and 0.1.9 as released, QoL needs **Graphics > Frame rate cap = Game owned**. The default 60 fps cap runs a
 rewritten main without the xmod relink. The 151 main-to-subsdk6 branches are never set, and the game crashes at
 start. With Game owned, QoL runs on 0.1.8 as on 0.1.7: the hold-Y skip was checked in game on the Thor.
 
@@ -62,6 +84,8 @@ Checked against the 60 fps patch (`tools/check_changed.py` on the variant's `60/
 
 ### River hop at 60 fps: the variant's romfs hides ACNH-Combined's pack
 
+Peanuts 0.1.8 and 0.1.9 only. 0.1.10 does this merge itself, so `tools/merge_60_pack.py` isn't needed there.
+
 At 60 fps the no-pole river hop stopped at the bank (2 runs). At Game owned it crossed 3 times in a row. QoL was
 not the cause. The variant boots with `DM_ROMFS_OVERLAY` set to `<pack>/60/romfs` first, then the mods, and the
 first folder that has a file wins. `60/romfs/Pack/StaticParam.pack` is tmouh's 60 FPS pack, so it hides
@@ -80,8 +104,8 @@ python tools/merge_60_pack.py StaticParam.pack.vanilla <pack>/60/romfs/Pack/Stat
 
 The merged pack replaces `60/romfs/Pack/StaticParam.pack` by hand, as the xmod table does. A Peanuts rebuild
 rewrites that folder, so run it again after one. With the merged pack, the same route hops the river at 60 fps
-(`docs/img/60fps/river-hop.jpg`, top row; the bottom row is the original pack, same spot). The real fix is in
-Peanuts: the variant's romfs should merge with, or at least warn about, a mod file it hides.
+(`docs/img/60fps/river-hop.jpg`, top row; the bottom row is the original pack, same spot). The real fix was
+in Peanuts, and 0.1.10 has it: the variant's game data is merged with the mods' files.
 
 ### Other features at 60 fps
 
