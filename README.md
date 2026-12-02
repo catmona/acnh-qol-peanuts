@@ -63,10 +63,10 @@ A mod you install but didn't add on the page isn't covered: Peanuts uses the tab
 Checked (Nov 26, 2026): `node tools/check_rstb.mjs` builds the QoL zip and the table mod with the page's code and reads the table back out of the zip. Every copy of every file must fit its entry, every geometry model must have none, and no vanilla or mod entry may come out smaller. That passed for QoL alone (7 raised, 64,674 entries) and for QoL with the Jubbsticks zip and ACNH Combined (9 raised, 754 model entries left to the game, 64,596 entries). In headless Chrome the page made the same two zips, byte for byte, in 1.5 s, and showed the folder button on a PC but not on an Android phone.
 
 Not yet checked:
-- In game, none of this: no table from the page has been run on the Thor yet, and neither has a table-only mod installed first. The fixer's rebuilt Jubbsticks table passed boot, island load, walking outdoors and the new-save intro (Nov 25), from inside the port's folder. One model with a removed entry has been checked in game, the flimsy fishing rod (Nov 26).
+- In game, the page's own table zip. A table-only mod installed first has run on my Thor with Peanuts 0.1.10 (Dec 2, 2026: QoL, Jubbsticks, ACNH Combined and three small mods, no crash), but I can't say that one came from the page. The fixer's rebuilt Jubbsticks table passed boot, island load, walking outdoors and the new-save intro (Nov 25), from inside the port's folder. One model with a removed entry has been checked in game, the flimsy fishing rod (Nov 26).
 - Adding a mods folder: the page reads it as the fixer's tests do, but no folder was picked in a browser.
 - The other removed model entries (fruit, the tool ring and cooking menu, the other wooden tools, pansies, roses, the Roost). The fixer's README lists them.
-- Whether the game really refuses QoL's bigger layouts without the table. QoL has run on the Thor without one, but PORT.md doesn't record those screens being opened (the catalog buttons, the tailor and Nook's Cranny counters, the bell counter).
+- Six of QoL's 7 layouts with vanilla's table. On Peanuts 0.1.10 (Dec 2, 2026) I ran Arcusaren's download with no size table in any mod and opened Nook Shopping twice: the lists and the bell counter were drawn and nothing crashed. So QoL alone may not need the table. The tailor and the Nook's Cranny counters weren't opened that way, and with other mods the table stays the safe choice.
 
 ## Troubleshooting
 
