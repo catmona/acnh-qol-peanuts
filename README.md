@@ -5,14 +5,16 @@
 A port of Arcusaren's [Quality of Life Enhancements](https://gamebanana.com/mods/727637) (v1.1.0, ACNH 3.0.3) so it runs on Peanuts Native on Android. The [patcher page](https://catmona.github.io/acnh-qol-peanuts/) builds it from your own download right in your browser. No PC or game dump needed.
 
 > [!IMPORTANT]
-> **On Peanuts 0.1.10 or newer you don't need this port.** Arcusaren's own download runs there as it is: get **Main download (Modded Switch)** from [GameBanana](https://gamebanana.com/mods/727637) and add the zip in Peanuts under **Mods & Cheats > Add > A file**. This port is for Peanuts 0.1.7 to 0.1.9. The page is still useful on 0.1.10 for the [size table](#size-table) and the [memory fix](https://github.com/catmona/acnh-mods/tree/main/memory-fix) if you use other mods too.
+> **This port is archived, because Peanuts Native 0.1.10 and newer don't need it.** Arcusaren's own download runs there as it is: get **Main download (Modded Switch)** from [GameBanana](https://gamebanana.com/mods/727637) and add the zip in Peanuts under **Mods & Cheats > Add > A file**.
+>
+> The page and releases stay up for Peanuts 0.1.7 to 0.1.9, but won't get updates. Using other mods too? Get the [memory fix](https://github.com/catmona/acnh-mods/tree/main/memory-fix), and make a size table with [ACNH RSTB Fixer](https://catmona.github.io/acnh-rstb-fixer/).
 
 > [!NOTE]
 > **How this was made:** Claude (Anthropic's AI, through Claude Code) wrote the patcher page, the build tools and the docs. I decided what to build and tested every build on my AYN Thor, but I haven't reviewed the code line by line, so assume any part of it may be AI-written.
 
 ## Features
 
-All of this is Arcusaren's work, I just got it running on Peanuts. If something doesn't work, please open an issue!
+All of this is Arcusaren's work, I just got it running on Peanuts.
 
 <img src="docs/img/features/controls.png" alt="Controls: hold Y to skip dialogue up to the next choice, hold Y to keep picking up items, crops and weeds, vault rivers and climb cliffs without extra button presses" width="100%">
 <img src="docs/img/features/pockets.png" alt="Pockets: grab 5 or grab 10 from a stack, ZL to drop, ZR to use, hold A to select a bunch of items when selling, Y sends items to your home storage" width="100%">
